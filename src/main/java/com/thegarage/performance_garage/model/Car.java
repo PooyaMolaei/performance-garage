@@ -30,4 +30,7 @@ public class Car {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "engine_id", referencedColumnName = "id")
     private EngineSpec engineSpec;
+
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL)
+    private List<WorkOrder> workOrders = new java.util.ArrayList<>();
 }
