@@ -1,0 +1,6 @@
+log in services
+use DTO in service or controller phase
+add springdoc-openapi into your project (swagger) for api presentation
+create a base domain model for all entities
+exception handling framework (it's so important)
+calling a external service with feign client (important to)
