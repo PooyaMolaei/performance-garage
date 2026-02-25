@@ -18,6 +18,9 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    //read this class with AI, I need you to explain this config class clearly
+    //keep in mind that in all project you have to defend your code, people usully ask this questions about your code
+    //what is this, what's bring this code here(why you decided to add this code)
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

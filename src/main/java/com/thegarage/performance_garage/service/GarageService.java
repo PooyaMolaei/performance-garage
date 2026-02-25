@@ -8,6 +8,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.thegarage.performance_garage.model.DiagnosticCode;
 import com.thegarage.performance_garage.model.Car;
 
+/*
+seprate directories for each service
+ */
 @Service
 public class GarageService {
     private final CarRepository carRepository;

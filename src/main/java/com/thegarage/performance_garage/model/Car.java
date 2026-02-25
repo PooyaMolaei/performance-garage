@@ -8,6 +8,10 @@ import lombok.NoArgsConstructor;
 import java.util.ArrayList;
 import java.util.List;
 
+
+//separate directories for each data models
+//create a base data model and put duplicate annotations and duplicate fields inside this datamodel and extend that datamode in you entities
+
 @Entity
 @Table(name="cars")
 @Data
@@ -18,13 +22,13 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false) //use name of column in param it's nessasery
     private String make;
     @Column(nullable = false)
     private String model;
     private Integer productionYear;
 
-    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true) // i gonna ask you about all this relations and annotations
     private List<DiagnosticCode> diagnosticCodes = new ArrayList<>();
 
     @OneToOne(cascade = CascadeType.ALL)
