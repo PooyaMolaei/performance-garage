@@ -1,0 +1,120 @@
+### ==========================================
+### PERFORMANCE GARAGE - ENTERPRISE API TESTS
+### ==========================================
+
+@baseUrl = http://localhost:8080/api
+@username = admin
+@password = supersecret
+
+### ------------------------------------------
+### 1. CAR MODULE TESTS
+### ------------------------------------------
+
+### Create a Car (Valid)
+# @name createCar
+POST {{baseUrl}}/cars
+Content-Type: application/json
+Authorization: Basic {{username}} {{password}}
+
+{
+  "make": "Chevrolet",
+  "model": "Nova",
+  "productionYear": 1970
+}
+
+### Create a Car (INVALID - Testing the Global Exception Handler)
+# Expecting a 400 Bad Request with custom JSON error message mapping the blank fields
+POST {{baseUrl}}/cars
+Content-Type: application/json
+Authorization: Basic {{username}} {{password}}
+
+{
+  "make": "",
+  "model": "",
+  "productionYear": 1800
+}
+
+### Get All Cars (Testing Pagination)
+GET {{baseUrl}}/cars?page=0&size=5&sort=make,asc
+Authorization: Basic {{username}} {{password}}
+
+### Update a Car
+PUT {{baseUrl}}/cars/1
+Content-Type: application/json
+Authorization: Basic {{username}} {{password}}
+
+{
+  "make": "Chevrolet",
+  "model": "Nova SS",
+  "productionYear": 1970
+}
+
+
+### ------------------------------------------
+### 2. DIAGNOSTIC CODE MODULE TESTS
+### ------------------------------------------
+
+### Create Diagnostic Code 1 (Misfire)
+# @name createCode1
+POST {{baseUrl}}/diagnostics
+Content-Type: application/json
+Authorization: Basic {{username}} {{password}}
+
+{
+  "code": "P0300",
+  "description": "Random/Multiple Cylinder Misfire Detected"
+}
+
+### Create Diagnostic Code 2 (Lean Bank)
+# @name createCode2
+POST {{baseUrl}}/diagnostics
+Content-Type: application/json
+Authorization: Basic {{username}} {{password}}
+
+{
+  "code": "P0171",
+  "description": "System Too Lean (Bank 1)"
+}
+
+### Get All Diagnostic Codes
+GET {{baseUrl}}/diagnostics?page=0&size=10
+Authorization: Basic {{username}} {{password}}
+
+
+### ------------------------------------------
+### 3. WORK ORDER MODULE TESTS
+### ------------------------------------------
+
+### Create a Work Order (Testing Many-to-Many Relationships!)
+# Linking Car ID 1 to Diagnostic Codes 1 and 2
+# @name createWorkOrder
+POST {{baseUrl}}/work-orders
+Content-Type: application/json
+Authorization: Basic {{username}} {{password}}
+
+{
+  "description": "Customer states engine is misfiring and running rough. Suspect intake manifold gasket leak.",
+  "status": "IN_PROGRESS",
+  "carId": 1,
+  "diagnosticCodeIds": [1, 2]
+}
+
+### Get All Work Orders
+# Should cleanly return the nested Car Response DTO and Diagnostic Code Response DTOs
+GET {{baseUrl}}/work-orders?page=0&size=10
+Authorization: Basic {{username}} {{password}}
+
+
+### ------------------------------------------
+### 4. SOFT DELETE TEST
+### ------------------------------------------
+
+### Delete the Car
+# Triggers the SQLDelete annotation to set is_deleted = true
+DELETE {{baseUrl}}/cars/1
+Authorization: Basic {{username}} {{password}}
+
+### Verify Soft Delete
+# The response should be empty, proving SQLRestriction hid the deleted car!
+GET {{baseUrl}}/cars
+Authorization: Basic {{username}} {{password}}

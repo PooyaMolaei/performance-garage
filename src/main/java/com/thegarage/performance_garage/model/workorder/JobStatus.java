@@ -1,4 +1,4 @@
-package com.thegarage.performance_garage.model;
+package com.thegarage.performance_garage.model.workorder;
 
 public enum JobStatus {
     IN_QUEUE,

@@ -32,4 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 
-.mvn/wrapper/maven-wrapper.properties
+### OS & Logs (Added Best Practices) ###
+.DS_Store
+Thumbs.db
+*.log
